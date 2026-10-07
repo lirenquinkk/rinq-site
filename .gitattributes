@@ -1,0 +1,9 @@
+# Same line endings on every checkout (Windows, macOS, Linux)
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.jpg binary
+*.webp binary
+*.zip binary
+*.exe binary
+*.apk binary

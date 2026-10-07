@@ -1,0 +1,76 @@
+<section class="hero">
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <div class="hero-text">
+    <h1 class="rise" style="--i: 0">{{ homeHeading }}</h1>
+    <p class="lead rise" style="--i: 1">{{ homeLead }}</p>
+    <div class="rise" style="--i: 2">
+      <a class="button" href="#download">{{ navDownload }}<svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></a>
+    </div>
+  </div>
+  <figure class="shots rise" style="--i: 2">
+    <div class="frame frame-pc">
+      <picture>
+        <source srcset="{{ shotPcDark }}" media="(prefers-color-scheme: dark)" data-dark="all" />
+        <img src="{{ shotPc }}" alt="{{ shotPcAlt }}" width="1280" height="860" fetchpriority="high" />
+      </picture>
+    </div>
+    <div class="frame frame-phone">
+      <picture>
+        <source srcset="{{ shotPhoneDark }}" media="(prefers-color-scheme: dark)" data-dark="all" />
+        <img src="{{ shotPhone }}" alt="{{ shotPhoneAlt }}" width="412" height="892" />
+      </picture>
+    </div>
+  </figure>
+</section>
+
+<section class="section change">
+  <div class="section-head reveal">
+    <h2>{{ changeTitle }}</h2>
+    <p>{{ changeText }}</p>
+  </div>
+  <div class="showcase reveal" style="--i: 1">
+    <picture>
+      <source srcset="{{ shotEditNarrowDark }}" media="(max-width: 600px) and (prefers-color-scheme: dark)" data-dark="(max-width: 600px)" width="520" height="196" />
+      <source srcset="{{ shotEditNarrow }}" media="(max-width: 600px)" width="520" height="196" />
+      <source srcset="{{ shotEditDark }}" media="(prefers-color-scheme: dark)" data-dark="all" />
+      <img src="{{ shotEdit }}" alt="{{ shotEditAlt }}" width="1280" height="560" loading="lazy" />
+    </picture>
+  </div>
+</section>
+
+<section class="section features" aria-labelledby="features-title">
+  <div class="section-head reveal">
+    <h2 id="features-title">{{ featuresLabel }}</h2>
+  </div>
+  <div class="bento">
+    <article class="tile tile-a reveal">
+      <span class="tile-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" focusable="false"><path d="M224,71.1a8,8,0,0,1-10.78-3.42,94.13,94.13,0,0,0-33.46-36.91,8,8,0,1,1,8.54-13.54,111.46,111.46,0,0,1,39.12,43.09A8,8,0,0,1,224,71.1ZM35.71,72a8,8,0,0,0,7.1-4.32A94.13,94.13,0,0,1,76.27,30.77a8,8,0,1,0-8.54-13.54A111.46,111.46,0,0,0,28.61,60.32,8,8,0,0,0,35.71,72Zm186.1,103.94A16,16,0,0,1,208,200H167.2a40,40,0,0,1-78.4,0H48a16,16,0,0,1-13.79-24.06C43.22,160.39,48,138.28,48,112a80,80,0,0,1,160,0C208,138.27,212.78,160.38,221.81,175.94ZM150.62,200H105.38a24,24,0,0,0,45.24,0Z"/></svg></span>
+      <h3>{{ f1Title }}</h3>
+      <p>{{ f1Text }}</p>
+    </article>
+    <article class="tile tile-b reveal" style="--i: 1">
+      <span class="tile-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" focusable="false"><path d="M228.88,26.19a9,9,0,0,0-9.16-1.57L17.06,103.93a14.22,14.22,0,0,0,2.43,27.21L72,141.45V200a15.92,15.92,0,0,0,10,14.83,15.91,15.91,0,0,0,17.51-3.73l25.32-26.26L165,220a15.88,15.88,0,0,0,10.51,4,16.3,16.3,0,0,0,5-.79,15.85,15.85,0,0,0,10.67-11.63L231.77,35A9,9,0,0,0,228.88,26.19ZM175.53,208,92.85,135.5l119-85.29Z"/></svg></span>
+      <h3>{{ f2Title }}</h3>
+      <p>{{ f2Text }}</p>
+    </article>
+    <article class="tile tile-c reveal" style="--i: 2">
+      <span class="tile-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" focusable="false"><path d="M24,128A72.08,72.08,0,0,1,96,56H204.69L194.34,45.66a8,8,0,0,1,11.32-11.32l24,24a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L204.69,72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H51.31l10.35-10.34a8,8,0,0,0-11.32-11.32l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L51.31,200H160a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z"/></svg></span>
+      <h3>{{ f3Title }}</h3>
+      <p>{{ f3Text }}</p>
+    </article>
+  </div>
+</section>
+
+<section id="download" class="section download reveal">
+  <h2>{{ navDownload }}</h2>
+  <p class="download-free">{{ downloadFree }}</p>
+  <p class="soon">{{ downloadSoon }}</p>
+  <p class="note">{{ noIphone }}</p>
+</section>
+
+<section class="section reviews-call reveal">
+  <h2>{{ fbHeading }}</h2>
+  <p>{{ fbTeaser }}</p>
+  <a class="button" href="{{ base }}/reviews.html">{{ fbOpen }}<svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+</section>

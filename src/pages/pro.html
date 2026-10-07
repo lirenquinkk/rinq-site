@@ -1,0 +1,49 @@
+<section class="pro-head">
+  <p class="status rise">{{ proComing }}</p>
+  <h1 class="rise" style="--i: 1">{{ proHeading }}</h1>
+  <p class="lead rise" style="--i: 2">{{ proLead }}</p>
+</section>
+
+<section class="tiers">
+  <article class="tier reveal">
+    <h2>{{ freeTitle }}</h2>
+    <p class="price">{{ freePrice }}</p>
+    <ul>
+      <li>{{ freeItem1 }}</li>
+      <li>{{ freeItem2 }}</li>
+      <li>{{ freeItem3 }}</li>
+      <li>{{ freeItem4 }}</li>
+      <li>{{ freeItem5 }}</li>
+    </ul>
+  </article>
+  <article class="tier pro reveal" style="--i: 1">
+    <h2>{{ proTitle }}</h2>
+    <p class="price">{{ proPrice }}</p>
+    <ul>
+      <li>{{ proItem1 }}</li>
+      <li>{{ proItem2 }}</li>
+      <li>{{ proItem3 }}</li>
+    </ul>
+    <p class="note">{{ proNote }}</p>
+  </article>
+</section>
+<p class="note byo reveal">{{ byoKey }}</p>
+
+<section class="waitlist reveal">
+  <h2>{{ waitHeading }}</h2>
+  <p>{{ waitText }}</p>
+  <form id="waitlist" data-lang="{{ lang }}" data-ok="{{ waitOk }}" data-already="{{ waitAlready }}" data-bad="{{ waitBad }}">
+    <label for="email">{{ waitLabel }}</label>
+    <div class="field">
+      <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@example.com" />
+      <button class="button" type="submit">{{ waitButton }}</button>
+    </div>
+    <div class="trap" aria-hidden="true">
+      <label for="leave_empty">Leave this empty</label>
+      <input id="leave_empty" name="leave_empty" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+  </form>
+  <p id="waitlist-said" class="said" role="status"></p>
+  <p class="note">{{ waitPrivacy }} <a href="{{ base }}/privacy.html">{{ navPrivacy }}</a></p>
+</section>
+<script src="/waitlist.js" defer></script>

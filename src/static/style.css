@@ -1,0 +1,811 @@
+/* rinq site.
+   Two themes with a switch in the header: dark is near-black with orange, light is off-white with
+   black. The page starts from the device's setting and remembers a choice (theme.js, site.js).
+   One font, Manrope, served from this site (latin, latin-ext and cyrillic, variable weight).
+   Shapes: everything you press is a pill; tiles, cards and picture frames are 20px; the two big
+   panels (download, waiting list) are 28px.
+   Contrast, measured: body text 19:1 (light) and 18:1 (dark); muted text 7.5:1 and 7.8:1; the
+   dark theme's orange as text 7.9:1 on its cards; dark text on the orange button 7.3:1; light text
+   on the black button 19:1; form field borders 3.3:1 (light) and 3.6:1 (dark).
+   Motion: the hero rises in on load (CSS only); later sections rise as they come into view
+   (site.js); the PC screenshot settles flat as the page scrolls (scroll-driven, where supported).
+   Reduced motion turns all of it off, and reduced transparency turns the glass header solid. */
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/manrope-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font: "Manrope", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 20px;
+  --radius-panel: 28px;
+  --pill: 999px;
+  --max: 1200px;
+  --gutter: 20px;
+  --header: 64px;
+  --section: clamp(96px, 11vw, 152px);
+  interpolate-size: allow-keywords;
+}
+
+/* Light: off-white with black. */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafafa;
+  --surface: #fdfdfd;
+  --surface-2: #f1f1f3;
+  --text: #0a0a0b;
+  --muted: #52525b;
+  --line: rgb(10 10 11 / 0.09);
+  --line-strong: rgb(10 10 11 / 0.16);
+  --field: #8b8b95;
+  --accent: #0a0a0b;
+  --accent-hover: #27272a;
+  --on-accent: #fafafa;
+  --accent-ink: #0a0a0b;
+  --accent-soft: rgb(10 10 11 / 0.06);
+  --glow-1: rgb(10 10 11 / 0.07);
+  --glow-2: rgb(113 113 122 / 0.12);
+  --glass: rgb(250 250 250 / 0.72);
+  --shadow: 0 1px 2px rgb(10 10 11 / 0.05), 0 14px 34px -12px rgb(10 10 11 / 0.18);
+  --shadow-l: 0 2px 4px rgb(10 10 11 / 0.04), 0 34px 80px -26px rgb(10 10 11 / 0.32);
+  --button-glow: 0 10px 24px -10px rgb(10 10 11 / 0.55);
+  --dot: rgb(10 10 11 / 0.1);
+}
+
+/* Dark: near-black with orange. Written twice: once for a device set to dark before any script has
+   run, once for the switch. Keep the two blocks the same. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0b0b0d;
+    --surface: #141417;
+    --surface-2: #1c1c21;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --line: rgb(255 255 255 / 0.08);
+    --line-strong: rgb(255 255 255 / 0.14);
+    --field: #6e6e7a;
+    --accent: #ff7a1a;
+    --accent-hover: #ff8f3d;
+    --on-accent: #1a0d02;
+    --accent-ink: #ff8a3d;
+    --accent-soft: rgb(255 122 26 / 0.12);
+    --glow-1: rgb(255 122 26 / 0.26);
+    --glow-2: rgb(255 176 64 / 0.1);
+    --glass: rgb(11 11 13 / 0.66);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 14px 34px -12px rgb(0 0 0 / 0.7);
+    --shadow-l: 0 2px 4px rgb(0 0 0 / 0.3), 0 34px 80px -26px rgb(0 0 0 / 0.85), 0 0 90px -40px rgb(255 122 26 / 0.45);
+    --button-glow: 0 10px 28px -10px rgb(255 122 26 / 0.7);
+    --dot: rgb(255 255 255 / 0.09);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0d;
+  --surface: #141417;
+  --surface-2: #1c1c21;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --field: #6e6e7a;
+  --accent: #ff7a1a;
+  --accent-hover: #ff8f3d;
+  --on-accent: #1a0d02;
+  --accent-ink: #ff8a3d;
+  --accent-soft: rgb(255 122 26 / 0.12);
+  --glow-1: rgb(255 122 26 / 0.26);
+  --glow-2: rgb(255 176 64 / 0.1);
+  --glass: rgb(11 11 13 / 0.66);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 14px 34px -12px rgb(0 0 0 / 0.7);
+  --shadow-l: 0 2px 4px rgb(0 0 0 / 0.3), 0 34px 80px -26px rgb(0 0 0 / 0.85), 0 0 90px -40px rgb(255 122 26 / 0.45);
+  --button-glow: 0 10px 28px -10px rgb(255 122 26 / 0.7);
+  --dot: rgb(255 255 255 / 0.09);
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 40px; --header: 72px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header) + 16px);
+  /* The glows spread past the sides on purpose; the page itself never scrolls sideways. Set here as
+     well as on body, because the root element's value is the one the window uses. */
+  overflow-x: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 450 1.0625rem/1.65 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
+  /* The glows reach past the edges; clip keeps them from adding a sideways scroll without making the
+     body a scroll container, which would stop the header from sticking. */
+  overflow-x: clip;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+svg { display: block; flex: none; }
+
+h1, h2, h3 {
+  margin: 0 0 0.5em;
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  /* A word too long for a phone ("Конфиденциальность") breaks with a hyphen, not mid-letter. */
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+h2 { font-size: clamp(1.9rem, 1.35rem + 2.2vw, 3rem); letter-spacing: -0.035em; line-height: 1.04; }
+h3 { font-size: 1.3rem; font-weight: 720; letter-spacing: -0.02em; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+
+a { color: var(--accent-ink); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 6px; }
+
+/* For keyboard users: the first Tab lands here and jumps past the header. */
+.skip {
+  position: fixed;
+  left: var(--gutter);
+  top: -100px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: var(--pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* A marker at the very top; once it scrolls away, the header shows its edge. */
+.top-sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
+
+/* The header: glass that the page slides under. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+.site-header.scrolled { border-bottom-color: var(--line); }
+@media (prefers-reduced-transparency: reduce) {
+  .site-header { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.site-header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 760;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* The rinq logo keeps its own corners (22/100 of its size); the hairline gives its light half an
+   edge on the light theme. */
+.brand-mark {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 22%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.nav { display: flex; align-items: center; gap: 2px; }
+.nav a {
+  padding: 8px 14px;
+  border-radius: var(--pill);
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.nav a:hover { color: var(--text); background: var(--accent-soft); }
+
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: 6px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.35s var(--ease);
+}
+.theme-toggle:hover { background: var(--accent-soft); }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle svg {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  transition: transform 0.6s var(--ease), opacity 0.3s ease;
+}
+/* The switch shows where it goes: a moon on the light page, a sun on the dark one. */
+.theme-toggle .icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+:root[data-theme="dark"] .theme-toggle .icon-sun { opacity: 1; transform: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
+/* Without scripts there is nothing to switch. */
+:root:not(.js) .theme-toggle { display: none; }
+
+/* On a narrow phone the brand keeps its mark and the hero's button stands in for Download. */
+@media (max-width: 480px) {
+  .nav .nav-download { display: none; }
+  .nav a { padding: 8px 10px; }
+}
+@media (max-width: 380px) {
+  .brand-name { display: none; }
+}
+
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* One button shape for the whole site: a pill that lifts under the pointer and dips when pressed.
+   The label never wraps. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid transparent;
+  border-radius: var(--pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 680 1rem/1 var(--font);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--button-glow);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.2s ease;
+}
+.button svg { width: 20px; height: 20px; }
+.button .arrow { width: 18px; height: 18px; transition: transform 0.4s var(--ease); }
+.button:hover { transform: translateY(-2px); background: var(--accent-hover); text-decoration: none; }
+.button:hover .arrow { transform: translateX(3px); }
+.button:active { transform: translateY(0) scale(0.98); transition-duration: 0.1s; }
+.button:disabled { opacity: 0.55; cursor: default; transform: none; }
+.button.ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+.button.ghost:hover { background: var(--accent-soft); }
+
+/* The hero: words on the left, the app on the right, a soft glow behind. Below 960px the pictures
+   move under the words. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 48px;
+  align-items: center;
+  min-height: min(calc(100dvh - var(--header)), 880px);
+  padding: 40px 0 64px;
+}
+@media (min-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 56px; padding: 32px 0 72px; }
+}
+.hero h1 {
+  margin-bottom: 22px;
+  font-size: clamp(2.6rem, 1.55rem + 3.5vw, 4.2rem);
+  font-weight: 790;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.lead {
+  max-width: 34ch;
+  margin-bottom: 32px;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  line-height: 1.55;
+}
+.glow {
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.glow-a {
+  top: -18%;
+  right: calc(-1 * var(--gutter));
+  width: min(900px, 90vw);
+  background: radial-gradient(closest-side, var(--glow-1), transparent 72%);
+}
+/* On a wide screen the glow reaches further out, where the window has room for it. */
+@media (min-width: 960px) {
+  .glow-a { right: -16%; }
+}
+.glow-b {
+  bottom: -24%;
+  left: -24%;
+  width: min(620px, 80vw);
+  background: radial-gradient(closest-side, var(--glow-2), transparent 72%);
+}
+
+/* The PC window with the phone over its lower left corner, so the day list stays in view. */
+.shots { position: relative; margin: 0; padding: 0 0 13% 9%; }
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-l);
+}
+.frame img { width: 100%; }
+.frame-pc img { aspect-ratio: 1280 / 860; object-fit: cover; object-position: top left; }
+.frame-phone {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 27%;
+  border: 5px solid var(--surface-2);
+  outline: 1px solid var(--line-strong);
+}
+.frame-phone img { aspect-ratio: 412 / 892; object-fit: cover; object-position: top; }
+
+/* Sections below the hero. */
+.section { margin-top: var(--section); }
+.section-head { max-width: 640px; margin-bottom: 40px; }
+.section-head p { margin: 0; color: var(--muted); font-size: 1.125rem; }
+
+/* The sentence-to-change picture, in a frame with a little depth. */
+.showcase {
+  padding: clamp(8px, 1.4vw, 14px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  box-shadow: var(--shadow-l);
+}
+.showcase img {
+  width: 100%;
+  aspect-ratio: 1280 / 560;
+  border-radius: calc(var(--radius-panel) - 10px);
+  background: var(--surface-2);
+  object-fit: cover;
+  object-position: top left;
+}
+@media (max-width: 600px) {
+  .showcase img { aspect-ratio: 520 / 196; }
+}
+
+/* Features: one tall tile and two short ones, each with its own ground. */
+.bento { display: grid; gap: 16px; }
+@media (min-width: 900px) {
+  .bento { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  /* Tall beside the two short tiles; on a phone it is as tall as its words. */
+  .tile-a { grid-row: span 2; min-height: 380px; }
+}
+.tile {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(26px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform 0.5s var(--ease), border-color 0.3s ease, box-shadow 0.5s var(--ease);
+}
+.tile:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+.tile h3 { margin: 22px 0 8px; }
+.tile p { max-width: 46ch; margin: 0; color: var(--muted); }
+.tile-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.tile-icon svg { width: 24px; height: 24px; }
+.tile-a {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    radial-gradient(110% 80% at 100% 0%, var(--glow-1), transparent 62%),
+    var(--surface);
+}
+.tile-a h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -0.03em; }
+.tile-b {
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+.tile-c {
+  background:
+    linear-gradient(135deg, var(--accent-soft), transparent 55%),
+    var(--surface);
+}
+
+/* The download panel: the one big raised surface on the page, where the page is heading. Its light
+   follows the pointer. */
+.download,
+.waitlist {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-l);
+}
+.download::before,
+.waitlist::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(640px circle at var(--mx, 85%) var(--my, 0%), var(--glow-1), transparent 62%);
+  transition: background-position 0.2s ease;
+}
+.download { scroll-margin-top: calc(var(--header) + 24px); }
+.download h2 { font-size: clamp(2.2rem, 1.5rem + 2.8vw, 3.6rem); }
+.download-free { color: var(--muted); font-size: 1.15rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 22px; }
+/* Stands in for the download buttons while the install files are rebuilt. */
+.soon {
+  max-width: 64ch;
+  margin: 28px 0 22px;
+  padding: 18px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+.note { max-width: 64ch; color: var(--muted); font-size: 0.95rem; }
+.faq { max-width: 76ch; margin: 28px 0 24px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 2px;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.4s var(--ease);
+}
+.faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.faq details p { margin: 0; padding: 0 2px 20px; color: var(--muted); }
+/* Where the browser can, an answer slides open instead of appearing at once. */
+.faq details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.45s var(--ease), content-visibility 0.45s allow-discrete;
+}
+.faq details[open]::details-content { block-size: auto; }
+
+/* Footer. */
+.site-footer { margin-top: var(--section); border-top: 1px solid var(--line); }
+.site-footer .inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 30px var(--gutter) 44px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.site-footer p { margin: 0; }
+.site-footer nav { display: flex; gap: 4px 20px; }
+.site-footer nav a { color: var(--muted); text-decoration: none; }
+.site-footer nav a:hover { color: var(--text); }
+
+/* Pro: a short head, the two tiers side by side, and the waiting list. The Pro tier gets the one
+   accent edge. */
+.pro-head { max-width: 720px; padding-top: clamp(48px, 8vw, 104px); }
+.status {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 0.9rem;
+  font-weight: 680;
+}
+.pro-head h1 { font-size: clamp(3.2rem, 2rem + 5vw, 5.6rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.98; }
+.tiers { display: grid; gap: 16px; margin-top: 48px; }
+@media (min-width: 820px) { .tiers { grid-template-columns: 1fr 1fr; } }
+.tier {
+  padding: clamp(28px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.tier.pro {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(140deg, var(--accent), var(--line-strong) 55%) border-box;
+  box-shadow: var(--shadow-l);
+}
+.tier h2 { margin-bottom: 6px; font-size: 1.4rem; letter-spacing: -0.02em; }
+.price { margin-bottom: 24px; font-size: 1.7rem; font-weight: 780; letter-spacing: -0.035em; }
+.tier ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tier li { position: relative; padding-left: 34px; }
+.tier li::before,
+.tier li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.22em;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--pill);
+}
+.tier li::before { background: var(--accent-soft); }
+/* The check is Phosphor's check-bold (MIT), used as a mask so it takes the accent colour. */
+.tier li::after {
+  background: var(--accent-ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / 12px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.tier .note { margin: 22px 0 0; }
+.byo { margin-top: 22px; }
+
+.waitlist { max-width: 780px; margin-top: var(--section); }
+.waitlist h2 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.8rem); }
+.waitlist > p:first-of-type { color: var(--muted); font-size: 1.1rem; }
+.waitlist label { display: block; margin: 24px 0 10px; font-weight: 650; }
+.field { display: flex; flex-wrap: wrap; gap: 10px; }
+.field input {
+  flex: 1 1 260px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 1px solid var(--field);
+  border-radius: var(--pill);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field input::placeholder { color: var(--muted); opacity: 1; }
+.field input:focus-visible { outline: none; border-color: var(--accent-ink); box-shadow: 0 0 0 4px var(--accent-soft); }
+/* The trap for bots: out of sight and out of the tab order. */
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.said { min-height: 1.6em; margin: 14px 0 8px; font-weight: 650; }
+
+/* The home page's last block: a line and a button that open the reviews page. */
+.reviews-call { text-align: center; }
+.reviews-call h2 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.8rem); }
+.reviews-call p { max-width: 46ch; margin: 12px auto 26px; color: var(--muted); font-size: 1.1rem; }
+
+/* The reviews page: the reviews with the form to write one beside them, and the complaint form under
+   both. Four and five stars are the only ones the page can read back; see reviews.js. */
+.reviews-head { max-width: 720px; padding-top: clamp(48px, 8vw, 104px); }
+.reviews-head h1 { font-size: clamp(2.6rem, 1.8rem + 4vw, 4.6rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+.reviews-head .lead { max-width: 56ch; margin-top: 18px; }
+.reviews { margin-top: 8px; }
+.reviews-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .reviews-layout { grid-template-columns: 1.05fr 0.95fr; gap: 40px; }
+}
+.review-list { display: grid; gap: 14px; align-content: start; }
+.review {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.review-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; }
+.review-stars { color: var(--accent-ink); letter-spacing: 0.12em; }
+.review-who { font-weight: 650; }
+.review-text { margin: 0; overflow-wrap: anywhere; }
+.review-when { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.review-form,
+.complaint {
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+.complaint { max-width: 780px; margin-top: 36px; }
+.review-form h3,
+.complaint h3 { margin: 0 0 6px; font-size: 1.3rem; letter-spacing: -0.02em; }
+.review-form label,
+.complaint label { display: block; margin: 20px 0 8px; font-weight: 650; }
+.review-form input[type="text"],
+.review-form textarea,
+.complaint input[type="email"],
+.complaint textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.review-form textarea,
+.complaint textarea { resize: vertical; min-height: 96px; }
+.review-form input::placeholder,
+.complaint input::placeholder { color: var(--muted); opacity: 1; }
+.review-form input:focus-visible,
+.review-form textarea:focus-visible,
+.complaint input:focus-visible,
+.complaint textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* The five stars are radio buttons. They sit in reverse order so that hovering or choosing one can
+   colour it and every star before it, which in the DOM are the siblings that follow. */
+.stars { margin: 14px 0 0; padding: 0; border: 0; }
+.stars legend { padding: 0; margin-bottom: 8px; font-weight: 650; }
+.star-row { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+.stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.stars label {
+  margin: 0;
+  color: var(--line-strong);
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.stars label::before { content: "★"; }
+.stars label:hover { transform: scale(1.08); }
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label { color: var(--accent-ink); }
+.stars input:focus-visible + label { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stars label:hover { transform: none; }
+}
+
+/* Long-form pages: privacy and terms. */
+.prose { max-width: 70ch; padding-top: clamp(48px, 8vw, 104px); }
+/* Sized so the longest title word, «Конфиденциальность» (10.3 times its font size wide), fits one line
+   on a 320px phone: browsers without a Russian hyphenation dictionary would break it mid-letter. */
+.prose h1 { font-size: clamp(1.6rem, calc((100vw - 48px) / 10.8), 3.8rem); font-weight: 790; letter-spacing: -0.045em; }
+.prose h2 { margin: 2.2em 0 0.55em; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.2; }
+.prose ul { padding-left: 1.25em; }
+.prose li { margin-bottom: 0.5em; }
+.prose li::marker { color: var(--accent-ink); }
+.prose .lead { max-width: none; }
+
+/* Switching theme: where the browser can, the new theme spreads from the switch in a circle
+   (site.js); otherwise colours ease over instead of snapping. */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root.theme-fade,
+:root.theme-fade *,
+:root.theme-fade *::before,
+:root.theme-fade *::after {
+  transition: background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease !important;
+}
+
+/* The hero rises in as the page opens: CSS alone, so it never waits for a script. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 1s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 110ms + 60ms); }
+  /* Later sections wait out of sight until site.js sees them come into view. If the script never
+     runs, theme.js lifts the wait after a moment, so nothing stays hidden. */
+  :root.js:not(.no-reveal) .reveal:not(.in) { opacity: 0; }
+  .reveal.in { animation: rise 0.9s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+}
+
+/* The PC window settles flat as it scrolls, where the browser supports scroll-driven animation. */
+@keyframes settle {
+  from { transform: perspective(1600px) rotateX(10deg) scale(0.965); }
+  to { transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .frame-pc {
+      transform-origin: 50% 100%;
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 42%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
