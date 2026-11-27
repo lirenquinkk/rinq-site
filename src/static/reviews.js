@@ -13,8 +13,11 @@
   const complaintForm = document.getElementById('complaint-form');
 
   if (list && reviewForm && complaintForm) {
-    const lang = list.dataset.lang === 'ru' ? 'ru' : 'en';
-    const month = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', { month: 'long', year: 'numeric' });
+    // The table keeps English or Russian; a review from the Ukrainian page is stored as Russian, the
+    // closer of the two, and its date is still written in Ukrainian.
+    const page = list.dataset.lang;
+    const lang = page === 'en' ? 'en' : 'ru';
+    const month = new Intl.DateTimeFormat({ en: 'en-GB', ru: 'ru-RU', uk: 'uk-UA' }[page] ?? 'en-GB', { month: 'long', year: 'numeric' });
 
     /** One review, built with textContent so what someone wrote can never become markup. */
     function card({ name, rating, message, at }) {

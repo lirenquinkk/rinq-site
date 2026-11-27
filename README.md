@@ -5,7 +5,7 @@ source code is private; this repository holds only the site and, in its Releases
 
 ## Working on it
 
-- `npm test` checks every page: both languages complete, no placeholder left, every link built.
+- `npm test` checks every page: all three languages complete, no placeholder left, every link built.
 - `npm run build` writes the site to `dist/`.
 - `npm run serve` shows `dist/` at http://localhost:5190, answering `/pro` the way Vercel does.
 
@@ -13,35 +13,33 @@ There are no dependencies: the build is one small script, `scripts/build.mjs`.
 
 ## How it is laid out
 
-- `src/layout.html` is the frame every page sits in: header, footer, language switch.
-- `src/pages/*.html` are the pages, with `{{ key }}` where text goes.
-- `src/strings.json` holds every string, in English and Russian. A string missing from either
-  language stops the build.
-- `src/static/` is copied as it is: the stylesheet, the scripts and the screenshots.
-  - `theme.js` runs first and sets the light or dark theme before the page is drawn.
-  - `site.js` runs the theme switch and the motion.
-  - `waitlist.js` sends the waiting-list form, and `reviews.js` the reviews page: it shows the
-    reviews of four and five stars and sends new reviews and complaints.
-- Both themes' screenshots are listed in each `<picture>`. The dark ones carry `data-dark`, so they
-  follow the switch as well as the device's setting.
+- `src/layout.html` is the frame every page sits in: header, footer, the EN / RU / UK switch.
+- `src/pages/*.html` are the pages, with `{{ key }}` where text goes. `{{ json:st }}` puts every
+  string whose key starts with `st` into the page as JSON, for scripts that draw text themselves.
+- `src/strings.json` holds every string, in English, Russian and Ukrainian. A string missing from
+  any language stops the build.
+- `src/static/` is copied as it is: the stylesheet, the fonts and the scripts.
+  - `theme.js` runs first and marks that scripts run, so sections can wait to rise into view.
+  - `roll.js` makes numbers roll digit by digit, like a counter.
+  - `site.js` runs the motion, and on the home page draws the rinq window: November 2026, a plan
+    typed into quick add, and the reminder toast.
+  - `studio.js` is the Studio page: an example channel with made-up numbers, and signing in to a
+    rinq account. `plans.js` switches the plans page between month and year.
+  - `reviews.js` runs the reviews page: it shows the reviews of four and five stars and sends new
+    reviews and complaints.
 
 ## Credits
 
-- Font: [Manrope](https://github.com/sharanda/manrope) (SIL Open Font License 1.1), served from
+- Font: [Onest](https://github.com/simpals/onest) (SIL Open Font License 1.1), served from
   `src/static/fonts`, with its license in `fonts/OFL.txt`.
 - Icons: [Phosphor Icons](https://phosphoricons.com) (MIT), copied into the pages as inline SVG.
 
 ## Releases
 
-Each release carries exactly two files, always under these names:
-
-- `rinq-setup.exe`, the Windows installer
-- `rinq-android.apk`, the Android app
-
-The download buttons link to `releases/latest/download/<name>`, so a new release needs no change to
-the site as long as the names stay the same. While the install files are being rebuilt for the
-version with accounts, the home page shows a short note in their place; the addresses stay in
-`src/strings.json`.
+The Android app is on Google Play. The Windows installer goes in this repository's Releases as
+`rinq-setup.exe`; the address is `releases/latest/download/rinq-setup.exe`, so a new release needs
+no change to the site as long as the name stays the same. Until the first release, the home page
+shows "Windows: soon" in its place.
 
 ## Deploying
 

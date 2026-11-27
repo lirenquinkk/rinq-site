@@ -1,49 +1,72 @@
-<section class="pro-head">
-  <p class="status rise">{{ proComing }}</p>
-  <h1 class="rise" style="--i: 1">{{ proHeading }}</h1>
-  <p class="lead rise" style="--i: 2">{{ proLead }}</p>
+<section class="plans-head">
+  <span class="tag rise">{{ navPricing }}</span>
+  <h1 class="words">{{ prH1 }}</h1>
+  <p class="rise" style="--i: 2">{{ prLead }}</p>
+  <div class="switch rise" style="--i: 3" role="group" aria-label="{{ prPeriod }}" id="period">
+    <button type="button" data-period="month" aria-pressed="true">{{ prMonth }}</button>
+    <button type="button" data-period="year" aria-pressed="false">{{ prYear }}</button>
+  </div>
 </section>
 
-<section class="tiers">
-  <article class="tier reveal">
-    <h2>{{ freeTitle }}</h2>
-    <p class="price">{{ freePrice }}</p>
+<div class="plans" data-per-month="{{ prPerMonth }}" data-per-year="{{ prPerYear }}" data-save-year="{{ prSaveYear }}" data-save-mix="{{ prSaveMix }}" data-locale="{{ stLocale }}">
+  <section class="plan reveal" aria-labelledby="plan-free">
+    <div class="plan-top"><h2 id="plan-free">{{ prFreeName }}</h2></div>
+    <p class="plan-lede">{{ prFreeLede }}</p>
+    <div class="plan-price"><b>0</b><span>{{ prForever }}</span></div>
+    <p class="plan-save"></p>
+    <a class="btn btn-ghost btn-big" href="{{ base }}/index.html#download">{{ prGet }}</a>
     <ul>
-      <li>{{ freeItem1 }}</li>
-      <li>{{ freeItem2 }}</li>
-      <li>{{ freeItem3 }}</li>
-      <li>{{ freeItem4 }}</li>
-      <li>{{ freeItem5 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prFree1 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prFree2 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prFree3 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prFree4 }}</li>
     </ul>
-  </article>
-  <article class="tier pro reveal" style="--i: 1">
-    <h2>{{ proTitle }}</h2>
-    <p class="price">{{ proPrice }}</p>
-    <ul>
-      <li>{{ proItem1 }}</li>
-      <li>{{ proItem2 }}</li>
-      <li>{{ proItem3 }}</li>
-    </ul>
-    <p class="note">{{ proNote }}</p>
-  </article>
-</section>
-<p class="note byo reveal">{{ byoKey }}</p>
+  </section>
 
-<section class="waitlist reveal">
-  <h2>{{ waitHeading }}</h2>
-  <p>{{ waitText }}</p>
-  <form id="waitlist" data-lang="{{ lang }}" data-ok="{{ waitOk }}" data-already="{{ waitAlready }}" data-bad="{{ waitBad }}">
-    <label for="email">{{ waitLabel }}</label>
-    <div class="field">
-      <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@example.com" />
-      <button class="button" type="submit">{{ waitButton }}</button>
-    </div>
-    <div class="trap" aria-hidden="true">
-      <label for="leave_empty">Leave this empty</label>
-      <input id="leave_empty" name="leave_empty" type="text" tabindex="-1" autocomplete="off" />
-    </div>
-  </form>
-  <p id="waitlist-said" class="said" role="status"></p>
-  <p class="note">{{ waitPrivacy }} <a href="{{ base }}/privacy.html">{{ navPrivacy }}</a></p>
-</section>
-<script src="/waitlist.js" defer></script>
+  <section class="plan reveal" style="--i: 1" aria-labelledby="plan-pro">
+    <div class="plan-top"><h2 id="plan-pro">Pro</h2></div>
+    <p class="plan-lede">{{ prProLede }}</p>
+    <div class="plan-price"><b class="roll" data-month="150">150</b><span class="per">{{ prPerMonth }}</span></div>
+    <p class="plan-save" data-save="year"></p>
+    <a class="btn btn-dark btn-big" href="{{ prBotHref }}" rel="noopener">{{ prBuy }}</a>
+    <ul>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prPro1 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prPro2 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prPro3 }}</li>
+    </ul>
+  </section>
+
+  <section class="plan reveal" style="--i: 2" aria-labelledby="plan-studio">
+    <div class="plan-top"><h2 id="plan-studio">{{ prStudioName }}</h2></div>
+    <p class="plan-lede">{{ prStudioLede }}</p>
+    <div class="plan-price"><b class="roll" data-month="200">200</b><span class="per">{{ prPerMonth }}</span></div>
+    <p class="plan-save" data-save="year"></p>
+    <span class="btn btn-ghost btn-big is-off" aria-disabled="true">{{ prSoon }}</span>
+    <ul>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prStudio1 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prStudio2 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prStudio3 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prStudio4 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prStudio5 }}</li>
+    </ul>
+  </section>
+
+  <section class="plan plan-dark reveal" style="--i: 3" aria-labelledby="plan-mix">
+    <div class="plan-top"><h2 id="plan-mix">{{ prMixName }}</h2><span class="plan-best">{{ prBest }}</span></div>
+    <p class="plan-lede">{{ prMixLede }}</p>
+    <div class="plan-price"><b class="roll" data-month="300">300</b><span class="per">{{ prPerMonth }}</span></div>
+    <p class="plan-save is-good" data-save="mix">{{ prSaveMix }}</p>
+    <span class="btn btn-ghost btn-big is-off" aria-disabled="true">{{ prSoon }}</span>
+    <ul>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prMix1 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prMix2 }}</li>
+      <li><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>{{ prMix3 }}</li>
+    </ul>
+  </section>
+</div>
+
+<div class="plan-notes">
+  <p class="reveal"><b>{{ prStarsHead }}</b> {{ prStars }}</p>
+  <p class="dashed reveal" style="--i: 1"><b>{{ prCardHead }}</b> {{ prCard }}</p>
+</div>
+<script src="/plans.js" defer></script>
