@@ -36,10 +36,8 @@ There are no dependencies: the build is one small script, `scripts/build.mjs`.
 
 ## Releases
 
-The Android app is on Google Play. The Windows installer goes in this repository's Releases as
-`rinq-setup.exe`; the address is `releases/latest/download/rinq-setup.exe`, so a new release needs
-no change to the site as long as the name stays the same. Until the first release, the home page
-shows "Windows: soon" in its place.
+The newest Windows installer and Android APK live in lirenquinkk/rinq's `windows` and `android`
+releases (`rinq-setup.exe`, `rinq.apk`); the links never change, so a new build needs no change here.
 
 ## Deploying
 

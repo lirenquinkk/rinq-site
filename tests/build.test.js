@@ -143,13 +143,13 @@ test('no string carries markup or a straight double quote', async () => {
   }
 });
 
-// Windows uses releases/latest/download/<name>, so the name must match what every release carries.
-// Android is on Google Play, and the bot sells the plans.
+// The newest builds live in lirenquinkk/rinq's `windows` and `android` releases, whose links never change;
+// the bot sells the plans.
 test('the download and purchase links point where the apps and the bot live', async () => {
   const strings = JSON.parse(await readFile(join(import.meta.dirname, '..', 'src', 'strings.json'), 'utf8'));
   for (const lang of LANGUAGES) {
-    assert.equal(strings[lang].downloadWindowsHref, 'https://github.com/lirenquinkk/rinq-site/releases/latest/download/rinq-setup.exe', `${lang} Windows`);
-    assert.equal(strings[lang].playHref, 'https://play.google.com/store/apps/details?id=com.lirenquinkk.smartcalendar', `${lang} Google Play`);
+    assert.equal(strings[lang].downloadWindowsHref, 'https://github.com/lirenquinkk/rinq/releases/download/windows/rinq-setup.exe', `${lang} Windows`);
+    assert.equal(strings[lang].androidHref, 'https://github.com/lirenquinkk/rinq/releases/download/android/rinq.apk', `${lang} Android`);
     assert.equal(strings[lang].prBotHref, 'https://t.me/lirencalendarbot?start=pro', `${lang} buying Pro`);
   }
 });
